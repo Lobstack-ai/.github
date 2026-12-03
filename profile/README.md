@@ -8,9 +8,10 @@
 
 ### An AI team that asks before it acts.
 
-Lobstack runs bots on your computer. They work in your repos and tools, and they
-wait for your yes before anything that changes something.
-The Lobstack API behind it puts a receipt on every call.
+Lobstack runs agents on your computer. They work in your repos and tools, and
+they wait for your yes before anything that changes something. Bring your own
+agents too: Claude Code, Codex, Hermes and more run inside Lobstack under the
+same rules. The Lobstack API behind it puts a receipt on every call.
 
 <br>
 
@@ -26,8 +27,8 @@ The Lobstack API behind it puts a receipt on every call.
 
 ## The Lobstack app
 
-A desktop app for Windows, macOS and Linux. You message a bot like a colleague,
-and it does the job in your real tools.
+A desktop app for Windows, macOS and Linux. You message an agent like a
+colleague, and it does the job in your real tools.
 
 - **It asks first.** Steps that only read run straight through. Writing a file,
   running a command or pushing code waits for you to press Approve.
@@ -36,18 +37,20 @@ and it does the job in your real tools.
 - **It hands you the finished thing.** Documents, slide decks, spreadsheets,
   designs and small apps open in a canvas beside the chat, and stay in your
   Library.
+- **It runs any agent.** Pick Claude Code, Codex, Hermes Agent, Gemini CLI,
+  GitHub Copilot CLI, OpenCode or Cursor in an agent's model picker, on your own
+  account with that tool. They ask first on the same approval cards, Undo works
+  for files they change, and anything that could move money always asks.
 - **It keeps working.** Hand it a whole job and it plans first, then works in
   the background. Routines and triggers run while the app is running.
 
-**Free to download.** Your first sign-in from the app adds $5 of credit for 30
-days, with no card. After that, the Free plan gives $1 of credit every week,
-or you choose a paid plan.
+**Free to start.** $5 of credit for 30 days, with no card. Team is $79 a month
+flat for up to 10 people, with $20 of usage included, then provider price + 50%.
 The app uses the Lobstack API by default; GitHub Copilot or your own provider
 key also work.
 
-It is a public beta and not code-signed yet. Windows warns once on the first
-run (More info → Run anyway). On macOS 15, press Done, then open System
-Settings → Privacy & Security and press Open Anyway.
+Signed on Windows and notarized by Apple on macOS. While the Windows certificate
+is new, SmartScreen may still ask once: choose More info, then Run anyway.
 
 [**Download →**](https://www.lobstack.ai/download)
 
@@ -55,8 +58,8 @@ Settings → Privacy & Security and press Open Anyway.
 
 ## The Lobstack API
 
-One OpenAI-compatible endpoint and one key for models from five providers:
-Anthropic, OpenAI, Google, xAI and DeepSeek. Keep the OpenAI SDK you already
+One OpenAI-compatible endpoint and one key for models from four providers:
+Anthropic, OpenAI, Google and xAI. Keep the OpenAI SDK you already
 use and change the base URL and the key:
 
 ```
