@@ -15,7 +15,7 @@ same rules. The Lobstack API behind it puts a receipt on every call.
 
 <br>
 
-[**Download the app**](https://www.lobstack.ai/download) · [The API](https://www.lobstack.ai/api-platform) · [Docs](https://www.lobstack.ai/docs) · [Pricing](https://www.lobstack.ai/pricing)
+[**Download the app**](https://www.lobstack.ai/download) · [Source](https://github.com/Lobstack-ai/app) · [The API](https://www.lobstack.ai/api-platform) · [Docs](https://www.lobstack.ai/docs) · [Pricing](https://www.lobstack.ai/pricing)
 
 </div>
 
@@ -111,13 +111,23 @@ what every call cost. [Open it →](https://www.lobstack.ai/dashboard)
 
 <br>
 
-## For developers
+## Open source
 
-Three public repositories, all MIT, all on npm. None is needed to call the API;
-the OpenAI SDK works as it is.
+The Lobstack app is open source under **Apache-2.0**: the desktop app, the
+agent runtime, the approval system and the outside-agent bridge, all in
+[**Lobstack-ai/app**](https://github.com/Lobstack-ai/app). Build it, fork it,
+send a pull request. Contributions use a DCO sign-off (`git commit -s`); see
+[CONTRIBUTING](https://github.com/Lobstack-ai/app/blob/main/CONTRIBUTING.md).
+The Lobstack name and logo are trademarks and aren't part of the licence.
+
+The hosted services (the Lobstack API, the Console and lobstack.ai) stay closed.
+
+Three more public repositories, all MIT and all on npm, for working with the
+API. None is needed to call it; the OpenAI SDK works as it is.
 
 | | What it is |
 |---|---|
+| **[app](https://github.com/Lobstack-ai/app)**<br><sub>Apache-2.0</sub> | The Lobstack desktop app for Windows, macOS and Linux: agents that ask before they act, and Claude Code, Codex, Hermes and more running under the same rules. |
 | **[lobstack-gateway](https://github.com/Lobstack-ai/lobstack-gateway)**<br><sub>`@lobstack-ai/gateway`</sub> | A typed TypeScript client for the Lobstack API, plus the published contract: `spec/openapi.yaml` for the endpoints and errors, `spec/x_lobstack.schema.json` for the receipt. |
 | **[lobstack-cli](https://github.com/Lobstack-ai/lobstack-cli)**<br><sub>`lobstack`</sub> | The Lobstack API from your terminal. `chat` streams the answer to stdout and the receipt to stderr. `proxy` runs a local OpenAI-compatible endpoint, so Cursor, Aider or Continue go through Lobstack without holding your key. No dependencies. |
 | **[lobstack-mcp](https://github.com/Lobstack-ai/lobstack-mcp)**<br><sub>`@lobstack-ai/mcp`</sub> | An MCP server for Claude Desktop, Claude Code, Cursor, Zed, or anything that speaks MCP over stdio. Route preview needs no key, so an agent can ask where a prompt would go and what it would cost before you have an account. |
@@ -148,7 +158,8 @@ the OpenAI SDK works as it is.
 
 **hello@lobstack.ai**
 
-Issues on the three public repositories are read. If an API call went wrong,
+Issues on the public repositories are read. Security reports go through
+[private vulnerability reporting](https://github.com/Lobstack-ai/app/security/advisories/new). If an API call went wrong,
 include the `x-lobstack-request-id` from the response. Every request gets one,
 even a 401.
 
