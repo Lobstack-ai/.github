@@ -1,83 +1,96 @@
 <div align="center">
 
 <a href="https://www.lobstack.ai/download">
-  <img src="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/lobstack.jpg" alt="Lobstack: Asks before it acts. An AI team on your computer, free for Windows, Mac and Linux. Beside it, the Lobstack app holding a dependency change for approval." width="900">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/banner-light.png">
+    <img src="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/banner-dark.png" alt="Lobstack. The computer where AI does the work and asks first." width="900">
+  </picture>
 </a>
 
 <br>
-
-### An AI team that asks before it acts.
-
-Lobstack runs agents on your computer. They work in your repos and tools, and
-they wait for your yes before anything that changes something. Bring your own
-agents too: Claude Code, Codex, Hermes and more run inside Lobstack under the
-same rules. The Lobstack API behind it puts a receipt on every call.
-
 <br>
 
-[**Download the app**](https://www.lobstack.ai/download) · [Source](https://github.com/Lobstack-ai/app) · [The API](https://www.lobstack.ai/api-platform) · [Docs](https://www.lobstack.ai/docs) · [Pricing](https://www.lobstack.ai/pricing)
+[**Download**](https://www.lobstack.ai/download) &nbsp;·&nbsp; [Source](https://github.com/Lobstack-ai/app) &nbsp;·&nbsp; [API](https://www.lobstack.ai/api-platform) &nbsp;·&nbsp; [Docs](https://www.lobstack.ai/docs) &nbsp;·&nbsp; [Pricing](https://www.lobstack.ai/pricing)
 
 </div>
 
 <br>
 
----
+Computers were built for a person at the keyboard. You read the email before it
+went out. You checked the amount before you paid.
+
+Now AI agents are doing that work, with your files, your logins and your money.
+**We're building the computer for that.** Agents do the job, anything that matters
+waits for your yes, and every run leaves a record of what happened and what it cost.
+
+| Product | What it is |
+|---|---|
+| **Lobstack app**<br><sub>Public beta</sub> | Agents that work on your computer and ask first. For Windows, macOS and Linux. |
+| **Lobstack API**<br><sub>Live</sub> | One connection to many AI models, with a receipt on every call. |
+| **LobstackOS**<br><sub>In the works</sub> | A full desktop built around agents, approvals and receipts. |
 
 <br>
 
-## The Lobstack app
+## The app
 
-A desktop app for Windows, macOS and Linux. You message an agent like a
-colleague, and it does the job in your real tools.
+Message an agent like a colleague. It works in your files and apps, and stops
+before it changes anything.
 
-- **It asks first.** Steps that only read run straight through. Writing a file,
-  running a command or pushing code waits for you to press Approve.
-- **It works where you work.** Your repos, your files, and the services you
-  connect with one-click sign-in. It can search and read the web.
-- **It hands you the finished thing.** Documents, slide decks, spreadsheets,
-  designs and small apps open in a canvas beside the chat, and stay in your
-  Library.
-- **It runs any agent.** Pick Claude Code, Codex, Hermes Agent, Gemini CLI,
-  GitHub Copilot CLI, OpenCode or Cursor in an agent's model picker, on your own
-  account with that tool. They ask first on the same approval cards, Undo works
-  for files they change, and anything that could move money always asks.
-- **It keeps working.** Hand it a whole job and it plans first, then works in
-  the background. Routines and triggers run while the app is running.
-
-**Free to start.** $5 of credit for 30 days, with no card. Team is $79 a month
-flat for up to 10 people, with $20 of usage included, then provider price + 50%.
-The app uses the Lobstack API by default; GitHub Copilot or your own provider
-key also work.
-
-Signed on Windows and notarized by Apple on macOS. While the Windows certificate
-is new, SmartScreen may still ask once: choose More info, then Run anyway.
-
-[**Download →**](https://www.lobstack.ai/download)
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/approval-light.png">
+    <img src="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/approval-dark.png" alt="An approval card in the Lobstack app. The agent Repo Watcher wants to change two files. The exact change is shown, with an Approve button and a Deny button." width="620">
+  </picture>
+</div>
 
 <br>
 
-## The Lobstack API
+- **It asks first.** By default, reading goes straight through. Writing, running,
+  sending and spending wait for you, with the exact change on screen.
+- **Bring any agent.** Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, Hermes
+  Agent and others run inside Lobstack, on your own accounts, under the same rules.
+- **You can undo it.** One click puts back the files a job changed.
+- **It earns more room.** After enough clean approvals, an agent can offer to stop
+  asking for that one thing. Moving money and deleting always ask.
+- **It stays with you.** Your files and your agents' memory live on your computer.
+  When an agent uses a cloud model, the text it needs goes to that model.
 
-One OpenAI-compatible endpoint and one key for models from four providers:
-Anthropic, OpenAI, Google and xAI. Keep the OpenAI SDK you already
-use and change the base URL and the key:
+Free to start, with no card. [**Download it**](https://www.lobstack.ai/download), or
+use Homebrew on a Mac:
 
+```bash
+brew install --cask lobstack-ai/tap/lobstack
 ```
-https://www.lobstack.ai/api/gateway/v1
+
+<br>
+
+## The API
+
+Keep the OpenAI SDK you already use. Change the base URL and the key.
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://www.lobstack.ai/api/gateway/v1",
+    api_key="lsk_live_...",
+)
+
+reply = client.chat.completions.create(
+    model="auto",  # or name any model in the list
+    messages=[{"role": "user", "content": "Explain a B-tree in two lines."}],
+)
 ```
 
-Send `model: "auto"` and Nex, the router inside the API, scores the request and
-serves it from the cheapest tier that can answer it, never above your plan's
-ceiling. A model you name is a ceiling too, not a command.
-
-Every call comes back with a receipt: in response headers on a normal call, and
-on the final stream frame under `x_lobstack` when you stream.
+With `auto`, the router picks the cheapest tier that can handle the request, and
+never a model above your plan. Every call comes back with a receipt, in the
+response headers or at the end of a stream:
 
 ```json
 {
   "request_id": "2f1c…",
-  "served_model": "gemini-3.8-flash",
   "requested_model": "claude-opus-5",
+  "served_model": "gemini-3.8-flash",
   "routed": true,
   "priced": true,
   "cost_usd": 0.003281,
@@ -88,89 +101,46 @@ on the final stream frame under `x_lobstack` when you stream.
 }
 ```
 
-Two rules keep that number honest:
+If we don't know a price, `cost_usd` is `null`. It never says `0`, because that
+would mean the call was free. A saving always names what it was measured against.
 
-- **`cost_usd` is `null`, never `0`, when the price is unknown.** Zero would say
-  the call was free.
-- **A saving always says what it was measured against.** `named` means you asked
-  for a model and a cheaper one served it. `plan_ceiling` means you sent `auto`
-  and the comparison is the priciest model your plan allows.
-
-[**The API →**](https://www.lobstack.ai/api-platform) · [Every model and its rate](https://www.lobstack.ai/models) · [Quickstart](https://www.lobstack.ai/docs/quickstart)
-
-<br>
-
-## The Console
-
-The Console is your account: API keys, usage, logs, clients and webhooks, with
-what every call cost. [Open it →](https://www.lobstack.ai/dashboard)
-
-<br>
-
----
+[Quickstart](https://www.lobstack.ai/docs/quickstart) · [Models and prices](https://www.lobstack.ai/models)
 
 <br>
 
 ## Open source
 
-The Lobstack app is open source under **Apache-2.0**: the desktop app, the
-agent runtime, the approval system and the outside-agent bridge, all in
-[**Lobstack-ai/app**](https://github.com/Lobstack-ai/app). Build it, fork it,
-send a pull request. Contributions use a DCO sign-off (`git commit -s`); see
-[CONTRIBUTING](https://github.com/Lobstack-ai/app/blob/main/CONTRIBUTING.md).
-The Lobstack name and logo are trademarks and aren't part of the licence.
-
-The hosted services (the Lobstack API, the Console and lobstack.ai) stay closed.
-
-Three more public repositories, all MIT and all on npm, for working with the
-API. None is needed to call it; the OpenAI SDK works as it is.
-
-| | What it is |
+| Repository | What it is |
 |---|---|
-| **[app](https://github.com/Lobstack-ai/app)**<br><sub>Apache-2.0</sub> | The Lobstack desktop app for Windows, macOS and Linux: agents that ask before they act, and Claude Code, Codex, Hermes and more running under the same rules. |
-| **[lobstack-gateway](https://github.com/Lobstack-ai/lobstack-gateway)**<br><sub>`@lobstack-ai/gateway`</sub> | A typed TypeScript client for the Lobstack API, plus the published contract: `spec/openapi.yaml` for the endpoints and errors, `spec/x_lobstack.schema.json` for the receipt. |
-| **[lobstack-cli](https://github.com/Lobstack-ai/lobstack-cli)**<br><sub>`lobstack`</sub> | The Lobstack API from your terminal. `chat` streams the answer to stdout and the receipt to stderr. `proxy` runs a local OpenAI-compatible endpoint, so Cursor, Aider or Continue go through Lobstack without holding your key. No dependencies. |
-| **[lobstack-mcp](https://github.com/Lobstack-ai/lobstack-mcp)**<br><sub>`@lobstack-ai/mcp`</sub> | An MCP server for Claude Desktop, Claude Code, Cursor, Zed, or anything that speaks MCP over stdio. Route preview needs no key, so an agent can ask where a prompt would go and what it would cost before you have an account. |
+| [**app**](https://github.com/Lobstack-ai/app)<br><sub>Apache-2.0</sub> | The desktop app, the agent runtime and the approval system. |
+| [**lobstack-gateway**](https://github.com/Lobstack-ai/lobstack-gateway)<br><sub>MIT</sub> | A typed TypeScript client, plus the published spec for the API and its receipt. |
+| [**lobstack-cli**](https://github.com/Lobstack-ai/lobstack-cli)<br><sub>MIT</sub> | The API from your terminal, and a local proxy for tools that speak OpenAI. |
+| [**lobstack-mcp**](https://github.com/Lobstack-ai/lobstack-mcp)<br><sub>MIT</sub> | An MCP server for Claude Desktop, Claude Code, Cursor, Zed and others. |
+
+Pull requests are welcome. Start with the app's
+[contributing guide](https://github.com/Lobstack-ai/app/blob/main/CONTRIBUTING.md).
+The hosted API, the Console and lobstack.ai are closed source, and the Lobstack
+name and logo aren't part of the licenses.
 
 <br>
 
----
+## What we don't claim
 
-<br>
-
-## What we do not claim
-
-- Lobstack holds **no SOC 2 or other audited certification**.
-  [Security](https://www.lobstack.ai/docs/security) says what runs today and what
-  is only written down.
-- The [status page](https://www.lobstack.ai/status) is computed from real request
-  traffic, not synthetic checks. We publish no uptime figure outside a contract.
-- Every price in the [model list](https://www.lobstack.ai/models) carries the date
-  it was last checked against the provider's own page.
-
-<br>
-
----
+- **No security certificate yet.** We hold no SOC 2 or other audited certification.
+  [Security](https://www.lobstack.ai/docs/security) says what runs today and what doesn't.
+- **No promised uptime.** The [status page](https://www.lobstack.ai/status) counts
+  real requests, and you can read it any time.
+- **No perfect agents.** They make mistakes, and approvals lower that risk without
+  removing it. The [threat model](https://github.com/Lobstack-ai/app/blob/main/docs/THREAT-MODEL.md)
+  says what each defense catches and misses.
 
 <br>
 
 <div align="center">
 
-**hello@lobstack.ai**
+Found a security problem? [Report it privately](https://github.com/Lobstack-ai/app/security/advisories/new).
+For anything else, write to **hello@lobstack.ai**.
 
-Issues on the public repositories are read. Security reports go through
-[private vulnerability reporting](https://github.com/Lobstack-ai/app/security/advisories/new). If an API call went wrong,
-include the `x-lobstack-request-id` from the response. Every request gets one,
-even a 401.
-
-<br>
-
-[Website](https://www.lobstack.ai) ·
-[Download](https://www.lobstack.ai/download) ·
-[API](https://www.lobstack.ai/api-platform) ·
-[Docs](https://www.lobstack.ai/docs) ·
-[Pricing](https://www.lobstack.ai/pricing) ·
-[Status](https://www.lobstack.ai/status) ·
-[About](https://www.lobstack.ai/about)
+[Website](https://www.lobstack.ai) &nbsp;·&nbsp; [X](https://x.com/lobstackai) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/company/lobstackai) &nbsp;·&nbsp; [About](https://www.lobstack.ai/about)
 
 </div>
