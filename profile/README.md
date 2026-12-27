@@ -82,7 +82,7 @@ reply = client.chat.completions.create(
 )
 ```
 
-With `auto`, the router picks the cheapest tier that can handle the request, and
+With `auto`, Astacor picks the cheapest tier that can handle the request, and
 never a model above your plan. Every call comes back with a receipt, in the
 response headers or at the end of a stream:
 
