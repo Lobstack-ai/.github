@@ -3,14 +3,14 @@
 <a href="https://www.lobstack.ai/download">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/banner-light.png">
-    <img src="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/banner-dark.png" alt="Lobstack. The computer where AI does the work and asks first." width="900">
+    <img src="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/banner-dark.png" alt="Lobstack. The computer where AI does the work and asks first, beside the LobstackOS desktop." width="900">
   </picture>
 </a>
 
 <br>
 <br>
 
-[**Download**](https://www.lobstack.ai/download) &nbsp;·&nbsp; [Source](https://github.com/Lobstack-ai/app) &nbsp;·&nbsp; [API](https://www.lobstack.ai/api-platform) &nbsp;·&nbsp; [Docs](https://www.lobstack.ai/docs) &nbsp;·&nbsp; [Pricing](https://www.lobstack.ai/pricing)
+[**Download**](https://www.lobstack.ai/download) &nbsp;·&nbsp; [Source](https://github.com/Lobstack-ai/app) &nbsp;·&nbsp; [API](https://www.lobstack.ai/api) &nbsp;·&nbsp; [Docs](https://www.lobstack.ai/docs) &nbsp;·&nbsp; [Pricing](https://www.lobstack.ai/pricing)
 
 </div>
 
@@ -25,13 +25,14 @@ waits for your yes, and every run leaves a record of what happened and what it c
 
 | Product | What it is |
 |---|---|
-| **Lobstack app**<br><sub>Public beta</sub> | Agents that work on your computer and ask first. For Windows, macOS and Linux. |
+| **LobstackOS**<br><sub>Public beta</sub> | A whole desktop for you and your agents, on the computer you have. For Windows, macOS and Linux. |
 | **Lobstack API**<br><sub>Live</sub> | One connection to many AI models, with a receipt on every call. |
-| **LobstackOS**<br><sub>In the works</sub> | A full desktop built around agents, approvals and receipts. |
+| **Astac**<br><sub>Open source</sub> | [The language](https://github.com/Lobstack-ai/astac) where agents have to ask. |
+| **Lobstack Computer**<br><sub>In development</sub> | A computer built around LobstackOS. |
 
 <br>
 
-## The app
+## LobstackOS
 
 Message an agent like a colleague. It works in your files and apps, and stops
 before it changes anything.
@@ -39,7 +40,7 @@ before it changes anything.
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/approval-light.png">
-    <img src="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/approval-dark.png" alt="An approval card in the Lobstack app. The agent Repo Watcher wants to change two files. The exact change is shown, with an Approve button and a Deny button." width="620">
+    <img src="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/approval-dark.png" alt="Approvals in LobstackOS: a plan with its steps, then a GitHub request with its details. Each has Approve and Not Now." width="860">
   </picture>
 </div>
 
@@ -55,7 +56,7 @@ before it changes anything.
 - **It stays with you.** Your files and your agents' memory live on your computer.
   When an agent uses a cloud model, the text it needs goes to that model.
 
-Free to start, with no card. [**Download it**](https://www.lobstack.ai/download), or
+Free to download, with no card. [**Download it**](https://www.lobstack.ai/download), or
 use Homebrew on a Mac:
 
 ```bash
