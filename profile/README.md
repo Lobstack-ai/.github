@@ -3,7 +3,7 @@
 <a href="https://www.lobstack.ai/download">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/banner-light.png">
-    <img src="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/banner-dark.png" alt="Lobstack. The computer where AI does the work and asks first, beside the LobstackOS desktop." width="900">
+    <img src="https://raw.githubusercontent.com/Lobstack-ai/.github/main/profile/assets/banner-dark.png" alt="Lobstack. The computer where AI does the work, beside the LobstackOS desktop." width="900">
   </picture>
 </a>
 
@@ -20,12 +20,14 @@ Computers were built for a person at the keyboard. You read the email before it
 went out. You checked the amount before you paid.
 
 Now AI agents are doing that work, with your files, your logins and your money.
-**We're building the computer for that.** Agents do the job, anything that matters
-waits for your yes, and every run leaves a record of what happened and what it cost.
+**We're building the whole computer for that, not just the agent:** the operating
+system, the language, the cloud and the machine it runs on. Every run leaves a
+record of what happened and what it cost.
 
 | Product | What it is |
 |---|---|
 | **LobstackOS**<br><sub>Public beta</sub> | A whole desktop for you and your agents, on the computer you have. For Windows, macOS and Linux. |
+| **Lobstack Cloud**<br><sub>With Team and Business</sub> | LobstackOS on a computer we run, so agents work while yours is off. |
 | **Lobstack API**<br><sub>Live</sub> | One connection to many AI models, with a receipt on every call. |
 | **Astac**<br><sub>Open source</sub> | [The language](https://github.com/Lobstack-ai/astac) where agents have to ask. |
 | **Lobstack Computer**<br><sub>In development</sub> | A computer built around LobstackOS. |
@@ -46,8 +48,9 @@ before it changes anything.
 
 <br>
 
-- **It asks first.** By default, reading goes straight through. Writing, running,
-  sending and spending wait for you, with the exact change on screen.
+- **The computer decides when to ask, not the AI.** By default, reading goes straight
+  through. Writing, running, sending and spending wait for you, with the exact change
+  on screen. Sending as you and deleting wait on every setting.
 - **Bring any agent.** Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, Hermes
   Agent and others run inside Lobstack, on your own accounts, under the same rules.
 - **You can undo it.** One click puts back the files a job changed.
@@ -114,6 +117,7 @@ would mean the call was free. A saving always names what it was measured against
 | Repository | What it is |
 |---|---|
 | [**app**](https://github.com/Lobstack-ai/app)<br><sub>Apache-2.0</sub> | The desktop app, the agent runtime and the approval system. |
+| [**astac**](https://github.com/Lobstack-ai/astac)<br><sub>Apache-2.0</sub> | The language for agents, its checker and its examples. |
 | [**lobstack-gateway**](https://github.com/Lobstack-ai/lobstack-gateway)<br><sub>MIT</sub> | A typed TypeScript client, plus the published spec for the API and its receipt. |
 | [**lobstack-cli**](https://github.com/Lobstack-ai/lobstack-cli)<br><sub>MIT</sub> | The API from your terminal, and a local proxy for tools that speak OpenAI. |
 | [**lobstack-mcp**](https://github.com/Lobstack-ai/lobstack-mcp)<br><sub>MIT</sub> | An MCP server for Claude Desktop, Claude Code, Cursor, Zed and others. |
